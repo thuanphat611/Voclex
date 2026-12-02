@@ -1,21 +1,63 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CheckIcon, SwapIcon } from '../../shared/icons.tsx'
+import { translateText } from '../../services/translation/index.ts'
 import { CopyButton } from './CopyButton.tsx'
 import { LanguageSelect } from './LanguageSelect.tsx'
 import { languages } from './languages.ts'
 import './TranslatorPanel.css'
-
-const sampleSource = 'Hello, how are you today?'
-const sampleOutput = 'Xin chào, hôm nay bạn thế nào?'
 
 type OpenMenu = 'source' | 'target' | null
 
 export function TranslatorPanel() {
   const [sourceLanguage, setSourceLanguage] = useState('en')
   const [targetLanguage, setTargetLanguage] = useState('vi')
-  const [sourceText, setSourceText] = useState(sampleSource)
-  const [outputText, setOutputText] = useState(sampleOutput)
+  const [sourceText, setSourceText] = useState('')
+  const [outputText, setOutputText] = useState('')
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null)
+  const [isLoading, setIsLoading] = useState(false)
+  const [statusText, setStatusText] = useState('Enter text to translate')
+  const requestIdRef = useRef(0)
+
+  useEffect(() => {
+    const requestId = ++requestIdRef.current
+
+    if (!sourceText.trim()) {
+      const timeoutId = window.setTimeout(() => {
+        if (requestId !== requestIdRef.current) return
+        setIsLoading(false)
+        setOutputText('')
+        setStatusText('Enter text to translate')
+      }, 0)
+      return () => window.clearTimeout(timeoutId)
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setIsLoading(true)
+      setStatusText('Loading translation')
+
+      void translateText({
+        text: sourceText,
+        sourceLanguage,
+        targetLanguage,
+      })
+        .then((result) => {
+          if (requestId === requestIdRef.current) {
+            setOutputText(result.text)
+            setStatusText('Translated automatically')
+          }
+        })
+        .catch(() => {
+          if (requestId === requestIdRef.current) {
+            setStatusText('Translation failed')
+          }
+        })
+        .finally(() => {
+          if (requestId === requestIdRef.current) setIsLoading(false)
+        })
+    }, 500)
+
+    return () => window.clearTimeout(timeoutId)
+  }, [sourceText, sourceLanguage, targetLanguage])
 
   function changeSourceLanguage(code: string) {
     if (code === targetLanguage) setTargetLanguage(sourceLanguage)
