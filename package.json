@@ -15,6 +15,7 @@
     "lint-staged": "lint-staged"
   },
   "dependencies": {
+    "@heyputer/puter.js": "^2.6.5",
     "react": "^19.3.1",
     "react-circle-flags": "^0.0.30",
     "react-dom": "^19.3.1"
