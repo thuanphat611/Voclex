@@ -106,27 +106,44 @@ export function TranslatorPanel() {
         />
       </div>
 
-      <div className="field">
-        <textarea
-          className="field-text"
-          value={sourceText}
-          aria-label="Text to translate"
-          placeholder="Enter text"
-          spellCheck={false}
-          onChange={(event) => setSourceText(event.target.value)}
-        />
-        <CopyButton text={sourceText} label="Copy source text" />
+      <div className="source-field-wrap">
+        <div className="field">
+          <textarea
+            className="field-text"
+            value={sourceText}
+            aria-label="Text to translate"
+            placeholder="Enter text"
+            spellCheck={false}
+            maxLength={250}
+            onChange={(event) => setSourceText(event.target.value)}
+          />
+          <CopyButton text={sourceText} label="Copy source text" />
+        </div>
+        <span
+          className="character-count"
+          aria-label={`${sourceText.length} of 250 characters`}
+        >
+          {sourceText.length}/250
+        </span>
       </div>
 
-      <p className="status">
-        <CheckIcon className="status-check" />
-        <span>Translated automatically</span>
+      <p className="status" aria-live="polite">
+        {isLoading ? (
+          <span className="status-spinner" aria-hidden="true" />
+        ) : (
+          <CheckIcon className="status-check" />
+        )}
+        <span>{statusText}</span>
       </p>
 
       <div className="field field-output">
-        <div className="field-text output-text" aria-label="Translation">
-          {outputText}
-        </div>
+        <textarea
+          className="field-text output-text"
+          value={outputText}
+          aria-label="Translation"
+          readOnly
+          spellCheck={false}
+        />
         <CopyButton text={outputText} label="Copy translation" />
       </div>
     </section>
