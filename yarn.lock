@@ -1130,6 +1130,11 @@ qified@^0.10.1:
   dependencies:
     hookified "^2.1.1"
 
+react-circle-flags@^0.0.30:
+  version "0.0.30"
+  resolved "https://registry.yarnpkg.com/react-circle-flags/-/react-circle-flags-0.0.30.tgz#ee6403248772f631d13317e556780c6b2526b628"
+  integrity sha512-LVbJGOcw8PO/OtxfT/2fDadT7IAYlKN6NOIWWN5KdoPyiICFM/WrCEM8ZiDTV+DpdFpN+uwDMtnno8qU4NluOw==
+
 react-dom@^19.3.1:
   version "19.3.1"
   resolved "https://registry.yarnpkg.com/react-dom/-/react-dom-19.3.1.tgz#b384c53cfcbe9c2a5d09d863b98455de9d68afe2"
