@@ -19,5 +19,14 @@
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
-  "host_permissions": ["https://*.puter.com/*", "https://api.puter.com/*"]
+  "permissions": ["contextMenus", "storage"],
+  "host_permissions": [
+    "https://*.puter.com/*",
+    "https://api.puter.com/*",
+    "https://*.wiktionary.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
 }
