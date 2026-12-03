@@ -1,2 +1,2 @@
 /** Dictionary browser UI will live in this feature. */
-export {}
+export { DictionaryPanel } from './DictionaryPanel.tsx'
