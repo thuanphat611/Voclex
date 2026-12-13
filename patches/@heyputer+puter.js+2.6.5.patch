@@ -1,0 +1,15 @@
+diff --git a/node_modules/@heyputer/puter.js/src/index.js b/node_modules/@heyputer/puter.js/src/index.js
+index 197f643..37e8927 100644
+--- a/node_modules/@heyputer/puter.js/src/index.js
++++ b/node_modules/@heyputer/puter.js/src/index.js
+@@ -831,9 +831,7 @@ export class Puter {
+             const resp = await fetchUrl(`${this.APIOrigin}/rao`, {
+                 method: 'POST',
+                 includePuterAuth: true,
+-                headers: {
+-                    Origin: location.origin, // This is ignored in the browser but needed for workers and nodejs
+-                },
++                headers: {},
+                 // Recording an app open is ours, not the user's: a stale
+                 // token must not turn a page load into a sign-in prompt.
+                 interactiveReauth: false,
